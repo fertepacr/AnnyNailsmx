@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería</title>
+    <link rel="stylesheet" href="Estilo.css">
+</head>
+<body>
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Galería - Anny Nails</title>
+        <link rel="stylesheet" href="Estilo.css">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+            }
+    
+            .menu nav ul {
+                display: flex;
+                gap: 15px;
+                justify-content: center;
+                padding: 15px;
+                list-style: none;
+                background-color: #ffe6f3;
+            }
+    
+            .menu nav ul li a {
+                text-decoration: none;
+                color: #d81b60;
+                font-weight: bold;
+            }
+    
+            h1, h2 {
+                text-align: center;
+                color: #d81b60;
+                margin-top: 30px;
+            }
+    
+            .galeria-categoria {
+                margin: 20px auto;
+                max-width: 1200px;
+            }
+    
+            .grid {
+                display: grid;
+                gap: 15px;
+                margin-top: 15px;
+            }
+    
+            /* Desktop */
+            .grid-10 {
+                grid-template-columns: repeat(5, 1fr);
+            }
+    
+            .grid-9 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+    
+            .grid-18 {
+                grid-template-columns: repeat(6, 1fr);
+            }
+    
+            .grid img {
+                width: 100%;
+                height: auto;
+                border-radius: 10px;
+                transition: transform 0.3s;
+            }
+    
+            .grid img:hover {
+                transform: scale(1.05);
+            }
+    
+            /* Responsive */
+            @media (max-width: 1024px) {
+                .grid-10 {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+                .grid-18 {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+                .grid-9 {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+    
+            @media (max-width: 768px) {
+                .grid-10,
+                .grid-9,
+                .grid-18 {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+    
+            @media (max-width: 480px) {
+                .grid-10,
+                .grid-9,
+                .grid-18 {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+    
+        <header class="menu">
+            <nav>
+                <ul>
+                    <li><a href="AnnyNails.html">Inicio</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="citas.html">Citas</a></li>
+                    <li><a href="sobremi.html">Sobre mí</a></li>
+                </ul>
+            </nav>
+        </header>
+    
+        <h1>Galería de Uñas</h1>
+    
+        <!-- UÑAS ACRÍLICAS -->
+        <div class="galeria-categoria">
+            <h2>Uñas Acrílicas</h2>
+            <div class="grid grid-10">
+                <img src="imagenes/acri1" alt="Uñas Acrílicas 1">
+                <img src="imagenes/acri2" alt="Uñas Acrílicas 2">
+                <img src="imagenes/acri3" alt="Uñas Acrílicas 3">
+                <img src="imagenes/acri4" alt="Uñas Acrílicas 4">
+                <img src="imagenes/acri5" alt="Uñas Acrílicas 5">
+                <img src="imagenes/acri6" alt="Uñas Acrílicas 6">
+                <img src="imagenes/acri7" alt="Uñas Acrílicas 7">
+                <img src="imagenes/acri8" alt="Uñas Acrílicas 8">
+                <img src="imagenes/acri9" alt="Uñas Acrílicas 9">
+                <img src="imagenes/acri10" alt="Uñas Acrílicas 10">
+            </div>
+        </div>
+    
+        <!-- UÑAS DE GEL -->
+        <div class="galeria-categoria">
+            <h2>Uñas de Gel</h2>
+            <div class="grid grid-9">
+                <img src="imagenes/gel1" alt="Uñas de Gel 1">
+                <img src="imagenes/gel2" alt="Uñas de Gel 2">
+                <img src="imagenes/gel3" alt="Uñas de Gel 3">
+                <img src="imagenes/gel4" alt="Uñas de Gel 4">
+                <img src="imagenes/gel5" alt="Uñas de Gel 5">
+                <img src="imagenes/gel6" alt="Uñas de Gel 6">
+                <img src="imagenes/gel7" alt="Uñas de Gel 7">
+                <img src="imagenes/gel8" alt="Uñas de Gel 8">
+                <img src="imagenes/gel9" alt="Uñas de Gel 9">
+            </div>
+        </div>
+    
+        <!-- UÑAS DE DECORACIÓN/DISEÑO -->
+        <div class="galeria-categoria">
+            <h2>Uñas de Decoración / Diseño</h2>
+            <div class="grid grid-18">
+                <img src="imagenes/dec1" alt="Uñas de Diseño 1">
+                <img src="imagenes/dec2" alt="Uñas de Diseño 2">
+                <img src="imagenes/dec3" alt="Uñas de Diseño 3">
+                <img src="imagenes/dec4" alt="Uñas de Diseño 4">
+                <img src="imagenes/dec5" alt="Uñas de Diseño 5">
+                <img src="imagenes/dec6" alt="Uñas de Diseño 6">
+                <img src="imagenes/dec7" alt="Uñas de Diseño 7">
+                <img src="imagenes/dec8" alt="Uñas de Diseño 8">
+                <img src="imagenes/dec9" alt="Uñas de Diseño 9">
+                <img src="imagenes/dec10" alt="Uñas de Diseño 10">
+                <img src="imagenes/dec11" alt="Uñas de Diseño 11">
+                <img src="imagenes/dec12" alt="Uñas de Diseño 12">
+                <img src="imagenes/dec13" alt="Uñas de Diseño 13">
+                <img src="imagenes/dec14" alt="Uñas de Diseño 14">
+                <img src="imagenes/dec15" alt="Uñas de Diseño 15">
+                <img src="imagenes/dec16" alt="Uñas de Diseño 16">
+                <img src="imagenes/dec17" alt="Uñas de Diseño 17">
+                <img src="imagenes/dec18" alt="Uñas de Diseño 18">
+            </div>
+        </div>
+    
+    </body>
+    </html>
+    
+</body>
+</html>

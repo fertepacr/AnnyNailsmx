@@ -1,0 +1,536 @@
+body {
+    background-color: #d8a9d9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.menu {
+    background: #f2bedf;
+    padding: 20px 0;
+    border-radius: 0 0 40px 40px;
+    text-align: center;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #000;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.contenedor {
+    display: flex;
+    justify-content: space-between;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+    align-items: center;
+}
+
+.imagen img {
+    width: 650px;
+    height: 420px;
+    border-radius: 25px;
+    margin-left: 80pxs;
+
+}
+
+.lado-derecho {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.redes {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.red {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.red img {
+    width: 45px;
+}
+
+.texto h1 {
+    font-size: 60px;
+    margin: 0;
+    font-weight: 900;
+}
+
+.texto p {
+    margin: 0;
+    font-size: 20px;
+    max-width: 450px;
+}
+
+.boton a {
+    background-color: #f8c7da;
+    padding: 16px 60px;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #000;
+    font-size: 28px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.citas-contenedor {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    padding: 12px;
+    border: 1px solid #d4d4d4;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.formulario button {
+    background-color: #ff69b4;
+    border: none;
+    padding: 14px;
+    color: white;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.formulario button:hover {
+    background-color: #ff4da6;
+}
+/* CONTENEDOR PRINCIPAL */
+.servicios-contenedor {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.servicios-contenedor h1 {
+    color: #d81b60;
+    margin-bottom: 10px;
+}
+
+.intro {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: #444;
+    font-size: 18px;
+}
+
+.servicio-card {
+    display: flex;
+    align-items: center;
+    background: #ffe6f3;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 30px;
+    gap: 20px;
+    border: 1px solid #ffb3d9;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.servicio-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.servicio-card img {
+    width: 250px;
+    border-radius: 15px;
+}
+
+.servicio-card .info {
+    text-align: left;
+}
+
+.servicio-card h2 {
+    color: #d81b60;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .servicio-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .servicio-card img {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .servicio-card .info {
+        text-align: center;
+    }
+}
+
+.sobre-mi {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.sobre-mi h1 {
+    color: #d81b60;
+    margin-bottom: 30px;
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.perfil img {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.perfil .texto {
+    max-width: 600px;
+    text-align: left;
+}
+
+.titulo-sub {
+    color: #d81b60;
+    margin: 40px 0 10px;
+}
+
+.intro-sobre {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: #555;
+}
+
+.diplomas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.diplomas-grid img {
+    width: 100%;
+    border-radius: 15px;
+    border: 2px solid #ffb3d9;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.lista-experiencia {
+    max-width: 700px;
+    margin: 20px auto;
+    text-align: left;
+    font-size: 18px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.lista-experiencia li {
+    margin-bottom: 10px;
+}
+.frase {
+    background: #ffe6f3;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 40px auto;
+    max-width: 800px;
+    border: 1px solid #ffb3d9;
+}
+
+.frase p {
+    font-style: italic;
+    font-size: 20px;
+    color: #c2185b;
+}
+
+
+@media (max-width: 768px) {
+    .perfil {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .perfil .texto {
+        text-align: center;
+    }
+}
+/* Elimina márgenes y rellenos por defecto del navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fuente general */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #fff4f9;
+}
+
+/* IMÁGENES RESPONSIVAS */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* CONTENEDOR GLOBAL */
+section, .contenedor {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* MENÚ RESPONSIVO */
+.menu {
+    width: 100%;
+    background: #ffe6f3;
+}
+
+.menu nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 10px;
+}
+
+.menu nav ul li a {
+    text-decoration: none;
+    color: #d81b60;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* SECCIONES */
+h1 {
+    font-size: 30px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* BOTONES */
+button, a.boton, .boton a {
+    background: #d81b60;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 18px;
+    display: inline-block;
+    text-align: center;
+}
+
+/* FORMULARIOS */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #ffb3d9;
+    border-radius: 10px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+/* TARJETAS RESPONSIVAS */
+.card, .servicio-card, .perfil {
+    border-radius: 18px;
+}
+/* RESET GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #fff4f9;
+}
+
+/* MENÚ */
+.menu {
+    width: 100%;
+    background: #ffe6f3;
+}
+
+.menu nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+
+.menu nav ul li a {
+    text-decoration: none;
+    color: #d81b60;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* LADO IZQUIERDO (IMAGEN) */
+.imagen img {
+    width: 350px;
+    max-width: 100%;
+}
+
+/* LADO DERECHO */
+.lado-derecho {
+    max-width: 500px;
+}
+
+/* REDES SOCIALES */
+.redes {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.red {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffe6f3;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid #ffb3d9;
+}
+
+.red img {
+    width: 30px;
+}
+
+/* TEXTO */
+.texto h1 {
+    font-size: 40px;
+    color: #d81b60;
+    margin-bottom: 10px;
+}
+
+.texto p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* BOTÓN */
+.boton a {
+    display: inline-block;
+    margin-top: 20px;
+    background: #d81b60;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 15px;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+/* ---------------------- */
+/* 🚀 RESPONSIVE */
+/* ---------------------- */
+
+/* TABLET (pantallas medianas) */
+@media (max-width: 900px) {
+
+    .contenedor {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .texto h1 {
+        font-size: 32px;
+    }
+
+    .texto p {
+        font-size: 16px;
+    }
+
+    .redes {
+        justify-content: center;
+    }
+}
+
+/* CELULAR (pantallas pequeñas) */
+@media (max-width: 600px) {
+
+    .menu nav ul {
+        gap: 10px;
+    }
+
+    .menu nav ul li a {
+        font-size: 14px;
+    }
+
+    .texto h1 {
+        font-size: 28px;
+    }
+
+    .texto p {
+        font-size: 15px;
+    }
+
+    .red {
+        padding: 6px 10px;
+    }
+
+    .red img {
+        width: 25px;
+    }
+
+    .boton a {
+        font-size: 18px;
+        padding: 10px 18px;
+    }
+}

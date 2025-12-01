@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de Citas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff4f9;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #d81b60;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .formulario,
+        .tabla-citas {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 20px auto;
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+            color: #d81b60;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ffb3d9;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #d81b60;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b0174f;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ffb3d9;
+            text-align: center;
+        }
+
+        th {
+            background: #ffe6f3;
+        }
+
+        .acciones button {
+            margin: 2px;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .editar {
+            background: #ff8ac1;
+        }
+
+        .eliminar {
+            background: #ff4b8a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Administración de Citas</h1>
+
+    <!-- FORMULARIO -->
+    <div class="formulario">
+        <h2 id="tituloForm">Registrar nueva cita</h2>
+
+        <label>Nombre</label>
+        <input type="text" id="nombre">
+
+        <label>Teléfono</label>
+        <input type="text" id="telefono">
+
+        <label>Tipo de uñas</label>
+        <select id="tipo">
+            <option>Uñas con Acrílico - Tip</option>
+            <option>Uñas con Acrílico - Escultural</option>
+            <option>Uña Natural - Gel Semipermanente</option>
+            <option>Uña Natural - Base Rubber</option>
+        </select>
+
+        <label>Fecha</label>
+        <input type="date" id="fecha">
+
+        <label>Hora</label>
+        <input type="time" id="hora">
+
+        <label>Comentarios</label>
+        <textarea id="comentarios" rows="3"></textarea>
+
+        <button onclick="guardarCita()" id="btnGuardar">Guardar Cita</button>
+        <button onclick="cancelarEdicion()" id="btnCancelar" style="display:none;">Cancelar</button>
+    </div>
+
+    <!-- TABLA DE CITAS -->
+    <div class="tabla-citas">
+        <h2>Listado de Citas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Teléfono</th>
+                    <th>Tipo</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Comentarios</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaCitas"></tbody>
+        </table>
+    </div>
+
+<script>
+    let citas = JSON.parse(localStorage.getItem("citas")) || [];
+    let editando = false;
+    let indiceEdicion = null;
+
+    mostrarCitas();
+
+    function guardarCita() {
+        let nombre = document.getElementById("nombre").value;
+        let telefono = document.getElementById("telefono").value;
+        let tipo = document.getElementById("tipo").value;
+        let fecha = document.getElementById("fecha").value;
+        let hora = document.getElementById("hora").value;
+        let comentarios = document.getElementById("comentarios").value;
+
+        if(nombre === "" || telefono === "" || fecha === "" || hora === ""){
+            alert("Por favor, llena los campos obligatorios.");
+            return;
+        }
+
+        const nuevaCita = { nombre, telefono, tipo, fecha, hora, comentarios };
+
+        if(editando){
+            citas[indiceEdicion] = nuevaCita;
+            editando = false;
+            indiceEdicion = null;
+            document.getElementById("tituloForm").textContent = "Registrar nueva cita";
+            document.getElementById("btnCancelar").style.display = "none";
+        } else {
+            citas.push(nuevaCita);
+        }
+
+        localStorage.setItem("citas", JSON.stringify(citas));
+        limpiarFormulario();
+        mostrarCitas();
+    }
+
+    function mostrarCitas() {
+        const tabla = document.getElementById("tablaCitas");
+        tabla.innerHTML = "";
+
+        citas.forEach((cita, index) => {
+            tabla.innerHTML += `
+                <tr>
+                    <td>${cita.nombre}</td>
+                    <td>${cita.telefono}</td>
+                    <td>${cita.tipo}</td>
+                    <td>${cita.fecha}</td>
+                    <td>${cita.hora}</td>
+                    <td>${cita.comentarios}</td>
+                    <td class="acciones">
+                        <button class="editar" onclick="editarCita(${index})">Editar</button>
+                        <button class="eliminar" onclick="eliminarCita(${index})">Eliminar</button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function editarCita(index) {
+        let cita = citas[index];
+
+        document.getElementById("nombre").value = cita.nombre;
+        document.getElementById("telefono").value = cita.telefono;
+        document.getElementById("tipo").value = cita.tipo;
+        document.getElementById("fecha").value = cita.fecha;
+        document.getElementById("hora").value = cita.hora;
+        document.getElementById("comentarios").value = cita.comentarios;
+
+        editando = true;
+        indiceEdicion = index;
+
+        document.getElementById("tituloForm").textContent = "Editar cita";
+        document.getElementById("btnCancelar").style.display = "inline-block";
+    }
+
+    function eliminarCita(index) {
+        if(confirm("¿Seguro que quieres eliminar esta cita?")){
+            citas.splice(index, 1);
+            localStorage.setItem("citas", JSON.stringify(citas));
+            mostrarCitas();
+        }
+    }
+
+    function cancelarEdicion(){
+        editando = false;
+        indiceEdicion = null;
+
+        document.getElementById("tituloForm").textContent = "Registrar nueva cita";
+        document.getElementById("btnCancelar").style.display = "none";
+
+        limpiarFormulario();
+    }
+
+    function limpiarFormulario() {
+        document.getElementById("nombre").value = "";
+        document.getElementById("telefono").value = "";
+        document.getElementById("tipo").value = "Uñas con Acrílico - Tip";
+        document.getElementById("fecha").value = "";
+        document.getElementById("hora").value = "";
+        document.getElementById("comentarios").value = "";
+    }
+</script>
+
+</body>
+</html>
